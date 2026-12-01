@@ -1,0 +1,132 @@
+- claim_id: "CLM-001"
+  file: "sections/08_computational_realisation.tex"
+  anchor_quote: "Pre-allocates static leading dimension K <= 16 across interaction, signal, and toxin tensors."
+  category: "architecture"
+  allowed_literals: ["16", "256"]
+  expected_constant:
+    symbol: "MAX_FLORA_SPECIES"
+    value: 16
+  evidence:
+    - path: "src/phids/shared/constants.py"
+      symbol_or_lines: "MAX_FLORA_SPECIES (L18-20)"
+  verified_against_source: true
+
+- claim_id: "CLM-002"
+  file: "sections/05_mathematical_framework.tex"
+  anchor_quote: "Macroscopic sparsity cutoff clamps values below epsilon_signal = 1e-4 to exact floating-point zero."
+  category: "math"
+  allowed_literals: ["1e-4"]
+  expected_constant:
+    symbol: "SIGNAL_EPSILON"
+    value: 0.0001
+  evidence:
+    - path: "src/phids/shared/constants.py"
+      symbol_or_lines: "SIGNAL_EPSILON (L31)"
+  verified_against_source: true
+
+- claim_id: "CLM-003"
+  file: "sections/05_mathematical_framework.tex"
+  anchor_quote: "Isotropic Gaussian convolution uses a 5x5 odd-sized stencil with default sigma = 0.40."
+  category: "math"
+  allowed_literals: ["0.40", "0.4", "0.16"]
+  expected_constant:
+    symbol: "SIGMA"
+    value: 0.4
+  evidence:
+    - path: "src/phids/engine/core/diffusion.py"
+      symbol_or_lines: "SIGMA (L30-38)"
+  verified_against_source: true
+
+- claim_id: "CLM-004"
+  file: "sections/05_mathematical_framework.tex"
+  anchor_quote: "Medium loop executes on 24h diurnal stride and Slow loop executes across 168 phase-staggered weekly cohorts."
+  category: "architecture"
+  allowed_literals: ["24", "168"]
+  expected_constant:
+    symbol: "SLOW_TICK_STRIDE"
+    value: 168
+  evidence:
+    - path: "src/phids/shared/constants.py"
+      symbol_or_lines: "MEDIUM_TICK_STRIDE (L68-69)"
+  verified_against_source: true
+
+- claim_id: "CLM-005"
+  file: "sections/05_mathematical_framework.tex"
+  anchor_quote: "Mycorrhizal cardinal root-link establishment runs on a configurable 8-tick default interval."
+  category: "architecture"
+  allowed_literals: ["8"]
+  expected_constant:
+    symbol: "mycorrhizal_growth_interval_ticks"
+    value: 8
+  evidence:
+    - path: "src/phids/api/schemas/simulation.py"
+      symbol_or_lines: "SimulationConfig (L65-70)"
+  verified_against_source: true
+
+- claim_id: "CLM-006"
+  file: "sections/08_computational_realisation.tex"
+  anchor_quote: "Jacobi potential relaxation switches to OpenMP parallel kernels for lattices with W * H >= 128^2 and stops at M_max = W + H or tolerance 1e-4."
+  category: "architecture"
+  allowed_literals: ["128", "1e-4"]
+  expected_constant:
+    symbol: "NUMBA_PARALLEL_THRESHOLD_CELLS"
+    value: 16384
+  evidence:
+    - path: "src/phids/engine/core/flow/solvers.py"
+      symbol_or_lines: "NUMBA_PARALLEL_THRESHOLD_CELLS (L30)"
+    - path: "src/phids/engine/core/flow/solvers.py"
+      symbol_or_lines: "compute_flow_field (L324-370)"
+  verified_against_source: true
+
+- claim_id: "CLM-007"
+  file: "sections/08_computational_realisation.tex"
+  anchor_quote: "Continuous kinetic fields use float64 whereas structural mass layers use float32."
+  category: "architecture"
+  allowed_literals: ["32", "64"]
+  evidence:
+    - path: "src/phids/engine/core/biotope.py"
+      symbol_or_lines: "GridEnvironment (L98-172)"
+  verified_against_source: true
+
+- claim_id: "CLM-008"
+  file: "sections/05_mathematical_framework.tex"
+  anchor_quote: "Orthokinetic heading persistence biases forward candidate weights by W_ortho = 10.0 when gradient span is below 1e-6."
+  category: "math"
+  allowed_literals: ["10.0", "10", "14", "0.714", "0.071"]
+  expected_constant:
+    symbol: "ORTHOKINETIC_MOMENTUM_WEIGHT"
+    value: 10.0
+  evidence:
+    - path: "src/phids/shared/constants.py"
+      symbol_or_lines: "ORTHOKINETIC_MOMENTUM_WEIGHT (L96)"
+    - path: "src/phids/engine/systems/interaction/movement/choices.py"
+      symbol_or_lines: "L281"
+  verified_against_source: true
+
+- claim_id: "CLM-009"
+  file: "sections/05_mathematical_framework.tex"
+  anchor_quote: "MVT-inspired patch departure uses logistic steepness k_mvt = 5.0."
+  category: "math"
+  allowed_literals: ["5.0", "0.993"]
+  expected_constant:
+    symbol: "MVT_DEPARTURE_SIGMOID_STEEPNESS"
+    value: 5.0
+  evidence:
+    - path: "src/phids/shared/constants.py"
+      symbol_or_lines: "MVT_DEPARTURE_SIGMOID_STEEPNESS (L97)"
+    - path: "src/phids/engine/systems/interaction/movement/anchoring.py"
+      symbol_or_lines: "L26"
+  verified_against_source: true
+
+- claim_id: "CLM-010"
+  file: "sections/05_mathematical_framework.tex"
+  anchor_quote: "Anemochorous polar ray-casting uses crosswind floor 0.15 and lateral diffusivity coefficient 0.35."
+  category: "math"
+  allowed_literals: ["0.15", "0.35"]
+  expected_constant:
+    symbol: "LATERAL_EDDY_DIFFUSIVITY_COEFFICIENT"
+    value: 0.35
+  evidence:
+    - path: "src/phids/shared/constants.py"
+      symbol_or_lines: "MIN_CROSSWIND_DISPERSAL_SIGMA (L80-82)"
+  verified_against_source: true

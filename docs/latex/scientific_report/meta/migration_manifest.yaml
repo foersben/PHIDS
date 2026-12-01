@@ -1,0 +1,334 @@
+version: 1
+mode: "Mode B - Brownfield Structural Refactor (CS / Modeling & Simulation)"
+target_sections:
+  - "sections/01_introduction.tex"
+  - "sections/02_domain_abstraction.tex"
+  - "sections/03_related_work.tex"
+  - "sections/04_mathematical_model.tex"
+  - "sections/05_analytical_bounds.tex"
+  - "sections/06_computational_realisation.tex"
+  - "sections/07_ecotone_evaluation.tex"
+  - "sections/08_wsn_homomorphism_and_discussion.tex"
+  - "sections/09_conclusion.tex"
+  - "supplementary.tex"
+
+sections:
+  - id: "SEC-01"
+    source_file: "sections/01_introduction.tex"
+    disposition: "KEEP"
+    target_file: "sections/01_introduction.tex"
+    label_remap:
+      "sec:introduction": "sec:introduction"
+      "sec:intro_fallacy_mixing": "sec:intro_spatial_coupling"
+      "sec:intro_architectural_vision": "sec:intro_architectural_vision"
+      "sec:intro_wsn_paradigm": "sec:intro_wsn_paradigm"
+      "sec:intro_contributions": "sec:intro_contributions"
+      "sec:intro_organization": "sec:intro_organization"
+    rationale: "Reframe opening around deterministic simulation of spatially coupled resource-constrained distributed defence systems (flora + static WSNs as two instances) and fix semantic ref mismatch on line 38."
+
+  - id: "SEC-02"
+    source_file: "sections/02_biological_domain.tex"
+    disposition: "MERGE"
+    target_file: "sections/02_domain_abstraction.tex"
+    label_remap:
+      "sec:biological_domain": "sec:domain_abstraction"
+      "subsec:defense_hierarchy": "subsec:defense_hierarchy"
+      "subsec:communication_networks": "subsec:communication_networks"
+      "subsec:latency_window": "subsec:latency_window"
+      "subsec:phloem_translocation": "subsec:phloem_translocation"
+      "subsec:herbivore_kinematics": "subsec:herbivore_kinematics"
+    rationale: "Keep all 5 domain primitives but prune unmodeled wet-lab jargon and remove the 4 duplicate early equations so Section 4 is the single mathematical source of truth."
+
+  - id: "SEC-03"
+    source_file: "sections/04_related_works.tex"
+    disposition: "REORDER"
+    target_file: "sections/03_related_work.tex"
+    label_remap:
+      "sec:related_works": "sec:related_works"
+    rationale: "Close skipped index 03_ by renumbering 04_ -> 03_ and focus comparison on M&S simulator axes (continuum transport, SoA layout, multi-rate decoupling, determinism, DSE)."
+
+  - id: "SEC-04"
+    source_file: "sections/05_mathematical_framework.tex"
+    disposition: "REORDER"
+    target_file: "sections/04_mathematical_model.tex"
+    label_remap:
+      "sec:mathematical_framework": "sec:mathematical_framework"
+    rationale: "Renumber 05_ -> 04_ as the canonical single mathematical reference; resolve symbol collisions per meta/symbol_registry.yaml."
+
+  - id: "SEC-05"
+    source_file: "sections/06_theoretical_invariants.tex"
+    disposition: "REORDER"
+    target_file: "sections/05_analytical_bounds.tex"
+    label_remap:
+      "sec:theoretical_invariants": "sec:theoretical_invariants"
+    rationale: "Renumber 06_ -> 05_ and explicitly note which boundedness and delay-threshold guarantees transfer across the WSN homomorphism; address HANDOFF-002 time-scale note."
+
+  - id: "SEC-06"
+    source_file: "sections/08_computational_realisation.tex"
+    disposition: "PROMOTE"
+    target_file: "sections/06_computational_realisation.tex"
+    label_remap:
+      "sec:computational_realisation": "sec:computational_realisation"
+    rationale: "Promote Engine Architecture ahead of the ecotone evaluation (CS/M&S primary contribution; explains how thousands of calibration and Sobol runs scale deterministically)."
+
+  - id: "SEC-07"
+    source_file: "sections/07_case_studies.tex"
+    disposition: "REORDER"
+    target_file: "sections/07_ecotone_evaluation.tex"
+    label_remap:
+      "sec:case_studies": "sec:case_studies"
+    rationale: "Move ecotone stress test after Engine Architecture, frame as a 11-guild/9-channel engine & DSE benchmark, fix N_0=2 -> N=25 defect (HANDOFF-001), and offload dense parameter/init/calibration tables to SI."
+
+  - id: "SEC-08"
+    source_file: "sections/09_discussion.tex"
+    disposition: "REORDER"
+    target_file: "sections/08_wsn_homomorphism_and_discussion.tex"
+    label_remap:
+      "sec:discussion": "sec:discussion"
+      "sec:wsn_isomorphism": "sec:wsn_isomorphism"
+      "subsec:wsn_actionable_protocols": "DELETE_DUPLICATE_LABEL -> merge into sec:wsn_isomorphism"
+    rationale: "Renumber 09_ -> 08_, consolidate duplicate heading labels on line 18-19, and elevate formal Psi homomorphism + non-isomorphism boundaries + EEDSE transfer."
+
+  - id: "SEC-09"
+    source_file: "sections/10_conclusion.tex"
+    disposition: "REORDER"
+    target_file: "sections/09_conclusion.tex"
+    label_remap:
+      "sec:conclusion": "sec:conclusion"
+    rationale: "Renumber 10_ -> 09_ for contiguous 01_-09_ section numbering and update cross-references."
+
+  - id: "APP-01"
+    source_file: "sections/appendix_reproducibility.tex"
+    disposition: "MOVE_TO_SI"
+    target_file: "supplementary.tex"
+    label_remap:
+      "app:reproducibility": "si:reproducibility"
+    rationale: "Move full SHA-256 digest table and reproducibility details into supplementary.tex cross-referenced via xr-hyper, preserving headline determinism verdict in Sec. 6."
+
+theorems_and_propositions:
+  - id: "PROP-01"
+    source_file: "sections/06_theoretical_invariants.tex"
+    disposition: "KEEP"
+    target_file: "sections/05_analytical_bounds.tex"
+    label_remap:
+      "prop:capacity_boundedness": "prop:capacity_boundedness"
+    rationale: "Preserve capacity ceiling and non-reproductive metabolic dissipation proof verbatim (including E_base > E_seed subsidy note)."
+
+  - id: "PROP-02"
+    source_file: "sections/06_theoretical_invariants.tex"
+    disposition: "KEEP"
+    target_file: "sections/05_analytical_bounds.tex"
+    label_remap:
+      "thm:critical_synthesis_delay": "thm:critical_synthesis_delay"
+    rationale: "Preserve closed-form continuous-grazing critical synthesis delay theta_crit and Baseline Priming Remark."
+
+  - id: "PROP-03"
+    source_file: "sections/06_theoretical_invariants.tex"
+    disposition: "KEEP"
+    target_file: "sections/05_analytical_bounds.tex"
+    label_remap:
+      "thm:hopf_limit_cycle": "thm:hopf_limit_cycle"
+    rationale: "Preserve mean-field delay-bifurcation criterion tau*, characteristic quasipolynomial proof, and Numerical Verification Remark (resolving HANDOFF-002)."
+
+equations:
+  - id: "EQ-SEC02-EARLY"
+    source_file: "sections/02_biological_domain.tex"
+    disposition: "DELETE"
+    target_file: "none"
+    label_remap:
+      "eq:toxin_latency": "DELETE (subsumed in sec:mathematical_framework)"
+    rationale: "Delete all 4 early conceptual equations (L21-23, L27-29, eq:toxin_latency L52-58, L61-63) so Sec. 1-3 stay equation-free and Sec. 4 is the sole canonical formalisation."
+
+  - id: "EQ-SEC04-CC3D"
+    source_file: "sections/04_related_works.tex"
+    disposition: "DELETE"
+    target_file: "none"
+    label_remap:
+      "eq:cc3d_hamiltonian": "DELETE"
+    rationale: "External CompuCell3D Hamiltonian equation is never referenced anywhere else in the manuscript and adds unnecessary prerequisite load."
+
+  - id: "EQ-SEC05-ALL"
+    source_file: "sections/05_mathematical_framework.tex"
+    disposition: "KEEP"
+    target_file: "sections/04_mathematical_model.tex"
+    label_remap:
+      "eq:global_state_tuple..eq:phase_operator_chain (38 equations)": "KEEP identical labels; disambiguate tau/delta/alpha/beta/K per symbol_registry.yaml"
+    rationale: "Retain all 38 canonical equations and stability bounds intact with collision-free notation."
+
+  - id: "EQ-SEC06-ALL"
+    source_file: "sections/06_theoretical_invariants.tex"
+    disposition: "KEEP"
+    target_file: "sections/05_analytical_bounds.tex"
+    label_remap:
+      "eq:aggregate_energy_def..eq:tau_star_exact (9 equations)": "KEEP identical labels"
+    rationale: "Retain all 9 analytical bound equations intact."
+
+  - id: "EQ-SEC07-ALL"
+    source_file: "sections/07_case_studies.tex"
+    disposition: "KEEP"
+    target_file: "sections/07_ecotone_evaluation.tex"
+    label_remap:
+      "eq:optuna_objective, eq:dde_discrete_conversion, eq:sobol_def, eq:sobol_estimators": "KEEP identical labels (move eq:optuna_objective details to SI if desired, or keep compact formula in Sec. 7)"
+    rationale: "Retain DSE objective, discrete-to-DDE mapping, and CRN Sobol estimators."
+
+  - id: "EQ-SEC08-BITWISE"
+    source_file: "sections/08_computational_realisation.tex"
+    disposition: "PROMOTE"
+    target_file: "sections/06_computational_realisation.tex"
+    label_remap:
+      "eq:bitwise_masking": "eq:bitwise_masking"
+    rationale: "Promoted with Section 6."
+
+tables:
+  - id: "TAB-01"
+    source_file: "tables/tab01_energetic_allocation_tradeoffs.tex"
+    disposition: "MERGE"
+    target_file: "tables/tab_unified_defence_overview.tex"
+    label_remap:
+      "tab:energetic_allocation_tradeoffs": "tab:unified_defence_overview"
+    rationale: "Replace botanical-only Table 1 with a compact 4-5 row overview table uniting botanical defence primitives and static WSN counterparts, eliminating SEMANTIC_REF_MISMATCH at 01_introduction.tex:38."
+
+  - id: "TAB-02"
+    source_file: "tables/tab02_biochemical_parameters.tex"
+    disposition: "MERGE"
+    target_file: "tables/tab_defence_primitives.tex"
+    label_remap:
+      "tab:biochemical_parameters": "tab:defence_primitives"
+    rationale: "Reframe Table 2 around functional primitives and simulator parameters in Sec. 2 whilst trimming wet-lab biochemical jargon."
+
+  - id: "TAB-03"
+    source_file: "tables/tab04_simulator_benchmarking.tex"
+    disposition: "KEEP"
+    target_file: "tables/tab_simulator_benchmarking.tex"
+    label_remap:
+      "tab:simulator_benchmarking": "tab:simulator_benchmarking"
+    rationale: "Semantic filename; preserve M&S framework comparison in Sec. 3."
+
+  - id: "TAB-04"
+    source_file: "tables/tab08_hardware_execution_benchmarks.tex"
+    disposition: "PROMOTE"
+    target_file: "tables/tab_hardware_execution_benchmarks.tex"
+    label_remap:
+      "tab:hardware_execution_benchmarks": "tab:hardware_execution_benchmarks"
+    rationale: "Semantic filename; promoted into Sec. 6 alongside computational realisation (subject to HANDOFF-003/004 data archival)."
+
+  - id: "TAB-05"
+    source_file: "tables/tab07_case_study_configurations.tex"
+    disposition: "MOVE_TO_SI"
+    target_file: "supplementary.tex"
+    label_remap:
+      "tab:case_study_configurations": "tab:case_study_configurations"
+    rationale: "Offload dense 11-species, 9-channel numerical parameter matrix to SI; retain concise 6-flora / 5-herbivore functional guild summary in Sec. 7."
+
+  - id: "TAB-06"
+    source_file: "sections/07_case_studies.tex (L30-58)"
+    disposition: "MOVE_TO_SI"
+    target_file: "supplementary.tex"
+    label_remap:
+      "tab:ecotone_spatial_init": "tab:ecotone_spatial_init"
+    rationale: "Offload Thomas/Poisson spatial point-process initialisation table to SI."
+
+  - id: "TAB-07"
+    source_file: "sections/07_case_studies.tex (L79-132)"
+    disposition: "MOVE_TO_SI"
+    target_file: "supplementary.tex"
+    label_remap:
+      "tab:optuna_calibration": "tab:optuna_calibration"
+    rationale: "Offload full 10-multiplier TPE+ASHA bounds and 5 hard-pruning rules table to SI; keep headline transfer score and zero-violation result in Sec. 7."
+
+  - id: "TAB-08"
+    source_file: "sections/07_case_studies.tex (L150-187)"
+    disposition: "KEEP"
+    target_file: "sections/07_ecotone_evaluation.tex"
+    label_remap:
+      "tab:ecotone_ensemble_summary": "tab:ecotone_ensemble_summary"
+    rationale: "Keep headline 10-seed persistence & late-season cascade table in main text (move Panel B detailed channel medians to SI if page budget requires)."
+
+  - id: "TAB-09"
+    source_file: "sections/07_case_studies.tex (L204-249)"
+    disposition: "MERGE"
+    target_file: "sections/07_ecotone_evaluation.tex + supplementary.tex"
+    label_remap:
+      "tab:ecotone_theorem_parity": "tab:ecotone_theorem_parity (Panel A in main text; Panel B 10-pair matrix MOVE_TO_SI)"
+    rationale: "Fix N_0=2 -> N=25 error (HANDOFF-001) in Panel A; keep concise verification summary in Sec. 7 and move exhaustive 10-pair outbreak table to SI."
+
+  - id: "TAB-10"
+    source_file: "sections/07_case_studies.tex (L262-290)"
+    disposition: "KEEP"
+    target_file: "sections/07_ecotone_evaluation.tex"
+    label_remap:
+      "tab:ecotone_ablation": "tab:ecotone_ablation"
+    rationale: "Core dual-channel wind ablation evidence supporting resilient out-of-band link thesis."
+
+  - id: "TAB-11"
+    source_file: "sections/07_case_studies.tex (L315-361)"
+    disposition: "KEEP"
+    target_file: "sections/07_ecotone_evaluation.tex"
+    label_remap:
+      "tab:ecotone_sobol": "tab:ecotone_sobol"
+    rationale: "Core CRN Sobol variance-screening evidence directly transferred to EEDSE dimension reduction in Sec. 8."
+
+  - id: "TAB-12"
+    source_file: "tables/tab09_wsn_protocol_translation.tex"
+    disposition: "KEEP"
+    target_file: "tables/tab_wsn_homomorphism.tex"
+    label_remap:
+      "tab:wsn_protocol_translation": "tab:wsn_protocol_translation"
+    rationale: "Semantic filename; anchor formal Psi homomorphism and non-isomorphism boundaries in Sec. 8."
+
+  - id: "TAB-13"
+    source_file: "sections/appendix_reproducibility.tex (L13-33)"
+    disposition: "MOVE_TO_SI"
+    target_file: "supplementary.tex"
+    label_remap:
+      "tab:determinism_digests": "tab:determinism_digests"
+    rationale: "Move raw 64-character SHA-256 digest table to SI (subject to HANDOFF-009 calibrated digest archival); emit hashes via \\MetricHash* macros."
+
+figures:
+  - id: "FIG-01"
+    source_file: "figures/fig01_architectural_paradigm.tex"
+    disposition: "KEEP"
+    target_file: "figures/fig_architectural_paradigm.tex"
+    label_remap:
+      "fig:architectural_paradigm": "fig:architectural_paradigm"
+    rationale: "Semantic filename; add TikZ provenance comment; retain in Sec. 1."
+
+  - id: "FIG-02"
+    source_file: "figures/fig02_botanical_defense_hierarchy.tex"
+    disposition: "KEEP"
+    target_file: "figures/fig_defense_primitives.tex"
+    label_remap:
+      "fig:botanical_defense_hierarchy": "fig:botanical_defense_hierarchy"
+    rationale: "Semantic filename; update TikZ labels if wet-lab terms are simplified; add provenance comment; retain in Sec. 2."
+
+  - id: "FIG-03"
+    source_file: "figures/fig05_operator_splitting_pipeline.tex"
+    disposition: "KEEP"
+    target_file: "figures/fig_operator_splitting_pipeline.tex"
+    label_remap:
+      "fig:operator_splitting_pipeline": "fig:operator_splitting_pipeline"
+    rationale: "Semantic filename; add provenance comment; retain in Sec. 4."
+
+  - id: "FIG-04"
+    source_file: "figures/fig06_limit_cycle_bifurcation.tex"
+    disposition: "KEEP"
+    target_file: "figures/fig_limit_cycle_bifurcation.tex"
+    label_remap:
+      "fig:limit_cycle_bifurcation": "fig:limit_cycle_bifurcation"
+    rationale: "Semantic filename; add provenance comment (scripts/experiments/generate_paper_figures.py); retain in Sec. 5."
+
+  - id: "FIG-05"
+    source_file: "figures/fig08_ecotone_spatial_snapshot.tex"
+    disposition: "KEEP"
+    target_file: "figures/fig_ecotone_spatial_snapshot.tex"
+    label_remap:
+      "fig:ecotone_spatial_snapshot": "fig:ecotone_spatial_snapshot"
+    rationale: "Semantic filename; add provenance comment (scripts/experiments/generate_ecotone_spatial_figure.py); resolve HANDOFF-008 caption data; retain in Sec. 7."
+
+  - id: "FIG-06"
+    source_file: "figures/fig07_multispecies_coexistence.tex"
+    disposition: "KEEP"
+    target_file: "figures/fig_multispecies_coexistence.tex"
+    label_remap:
+      "fig:multispecies_coexistence": "fig:multispecies_coexistence"
+    rationale: "Semantic filename; add provenance comment (scripts/experiments/generate_paper_figures.py); retain in Sec. 7."

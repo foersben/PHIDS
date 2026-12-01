@@ -1,0 +1,32 @@
+target_venue: "Simulation Modelling Practice and Theory (SIMPAT) / ACM TOMACS"
+primary_audience: "Computer Science, Modelling & Simulation, and Distributed Systems researchers (non-botanists)"
+core_claim: >
+  PHIDS is a deterministic, data-oriented coupled hybrid PDE-ECS simulation engine
+  for spatially lagged, resource-constrained distributed defence systems, validated
+  on an 11-guild 256x256 ecological stress test and structurally mapped via a formal
+  homomorphism (with explicit non-isomorphism boundaries) onto static
+  battery-constrained WSN security Design Space Exploration.
+mandatory_pillars:
+  - id: "P1-hybrid-engine"
+    title: "Coupled hybrid Eulerian PDE + Lagrangian SoA-ECS architecture with bit-exact OpenMP determinism and Zarr replay"
+  - id: "P2-multiscale-bounds"
+    title: "Multi-scale temporal decoupling (1h / 8h / 24h / 168h) and analytical bounds (capacity/dissipation, theta_crit, delay-bifurcation tau*)"
+  - id: "P3-dse-validation"
+    title: "Multi-fidelity DSE validation (Optuna TPE+ASHA zero-shot scale transfer, dual-channel ablation, CRN Sobol variance screening)"
+  - id: "P4-wsn-homomorphism"
+    title: "Formal structural homomorphism (Psi: X_eco -> X_wsn) with explicit non-isomorphism boundaries and EEDSE workflow transfer to static WSNs"
+jargon_policy:
+  full_formalism:
+    - "Operator-split parabolic reaction-diffusion-advection PDEs and screened Poisson / Jacobi potential relaxation"
+    - "Data-oriented Structure-of-Arrays (SoA) ECS memory layout, Numba/LLVM JIT compilation, bitwise wrapping, and double-buffered thread determinism"
+    - "Analytical capacity/dissipation bounds, critical response delay theta_crit, and delay-differential Hopf bifurcation tau*"
+    - "Multi-fidelity DSE (TPE+ASHA), Common Random Numbers (CRN) Sobol variance screening, and Zstandard Zarr telemetry"
+    - "Formal structural homomorphism Psi and explicit non-isomorphism boundaries for static battery-constrained WSNs"
+  functional_abstraction_only:
+    - "Wet-lab plant biochemistry and cellular signalling pathways (Ca2+ transients, MAPKs, chromatin marks, octadecanoid pathway, ribosomal translation)"
+    - "Phloem vascular anatomy (SnRK1, sieve elements, parenchyma) beyond the scalar palatability multiplier eta(t)"
+    - "Volatile IUPAC compound nomenclature and herbivore detoxification biochemistry (nitrile-specifier proteins) beyond conditional trigger gates"
+    - "Phytosociological syntaxa (Ficario-Ulmetum minoris, Arrhenatherion) beyond spatial zone labels"
+page_budget_main: "16-18 pages (two-column journal format)"
+supplementary_enabled: true
+language_profile: "en-GB-pragmatic-de"

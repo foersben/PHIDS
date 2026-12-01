@@ -28,3 +28,8 @@ Full constraints in `.agents/rules/04-markdown-formatting.md`.
 * Validate before commit: `uv run python scripts/validate_okf.py`
 
 Role: `05-docs-librarian`.
+
+## Scoped Delegation: Scientific Manuscripts (`docs/latex/**`)
+
+* **WHAT:** If the task touches any file inside `docs/latex/`, STOP applying general documentation rules and immediately read `docs/latex/scientific_report/AGENTS.md` and activate `.agents/skills/paper-orchestrator/SKILL.md`.
+* **WHY:** Scientific manuscripts require stricter epistemic provenance, LaTeX-specific build verification, and a read-only boundary around `src/` and `data/` that would add unnecessary overhead to standard software documentation tasks.

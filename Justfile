@@ -299,9 +299,28 @@ docker-clean:
     @docker rmi -f phids:test phids:local 2>/dev/null || true
     @docker image prune -f
 
-# Build the SIMPAT scientific report PDF via latexmk
+# Regenerate generated/metrics.tex deterministically from data/**
+[group("paper")]
+paper-sync:
+    uv run python .agents/skills/paper-epistemic-auditor/scripts/sync_metrics_from_data.py
+
+# Run all five deterministic epistemic verification checks on the manuscript
+[group("paper")]
+paper-audit:
+    #!/usr/bin/env bash
+    set -u
+    status=0
+    uv run python .agents/skills/paper-epistemic-auditor/scripts/sync_metrics_from_data.py --check || status=1
+    uv run python .agents/skills/paper-epistemic-auditor/scripts/verify_numeric_claims.py || status=1
+    uv run python .agents/skills/paper-epistemic-auditor/scripts/verify_code_parity.py || status=1
+    uv run python .agents/skills/paper-epistemic-auditor/scripts/verify_bibtex_and_refs.py || status=1
+    uv run python .agents/skills/paper-epistemic-auditor/scripts/verify_latex_build.py || status=1
+    exit "$status"
+
+# Build the SIMPAT scientific report PDF via latexmk after syncing metrics
 [group("paper")]
 paper-build:
+    @just paper-sync
     make -C docs/latex/scientific_report
 
 # Clean auxiliary build outputs for the SIMPAT scientific report
